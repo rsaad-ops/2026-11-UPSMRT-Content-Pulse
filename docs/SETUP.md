@@ -148,6 +148,7 @@ Google sign-in can't reach it. Netlify → your site → **Site configuration �
 | WordPress "doesn't recognize that username" | Use your WordPress **login** username (Users → Profile → *Username*), not your display name |
 | WordPress "application password is wrong" | Create a fresh application password and paste it exactly (spaces are fine); not your normal login password |
 | WordPress "didn't receive the login details" | Your host or a security plugin strips the login header: ask your host to allow the `Authorization` header for the REST API |
+| …same, on **DreamHost** / Apache | At the very top of `.htaccess` (above `# BEGIN WordPress`, back it up first) add `SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1`. If that isn't enough, replace it with `RewriteEngine On` + `RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]`. Still failing: DreamHost panel → your site → turn off *Extra Web Security*, or ask DreamHost support |
 | WordPress "application passwords are turned off" / "blocked the request" | A security plugin (Wordfence, iThemes, etc.) or firewall (Cloudflare) blocks it: turn application passwords on / allow `/wp-json` |
 | "ENCRYPTION_KEY isn't set" | Do D2 and redeploy |
 

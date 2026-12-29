@@ -62,10 +62,33 @@ Technical rules:
 
 ## Status
 - Phase 1 (design): done
-- Phase 2 (login, settings): done; deployed to Netlify (`upsmrtcontent`), owner's
-  live test pending
+- Phase 2 (login, settings): done and live-tested (owner can log in)
 - Phase 3 (sources, documents, Context Brief, Google, WordPress): done; owner's
-  live test pending
+  live test in progress
 - Phase 4 (generation: Generate page, generate-batch job, cap, progress, Review list,
-  System status): done; owner's live test pending
-- Phase 5 (review editor, regenerate, send to WordPress, security review): next
+  System status): done; first test post not run yet
+- Phase 5 (review editor, regenerate, send to WordPress, security review): next,
+  start only after the owner has seen a test post
+
+## Where we left off (update this at the end of each session)
+Live setup on Netlify `upsmrtcontent` (System status, last check):
+- ✅ Supabase, Anthropic, Firecrawl, Inngest, SerpApi
+- ⏳ `ENCRYPTION_KEY` (setup guide D2): needed before WordPress can save
+- ⏳ WordPress (hosted at DreamHost): WordPress returned `rest_not_logged_in`, i.e. the
+  host strips the `Authorization` header. The owner added the `SetEnvIf` line to
+  `.htaccess`; if it still fails, use the `RewriteRule` variant, then DreamHost
+  "Extra Web Security", then DreamHost support (see docs/SETUP.md troubleshooting)
+- ⏳ Google sign-in (D6): optional, deferred until after the first test post
+- ⏳ Owner to fill Brand & settings, upload sources, then generate 1 English test post
+
+Repository housekeeping (do after Phase 5):
+- There is no `main` yet; `claude/stoic-goldberg-oxt5ej` is the default branch and
+  Netlify deploys it. Create `main` from it, point Netlify at `main`, protect `main`.
+- `agent-netlify-secrets-scanning-cb4d` is an old Netlify helper branch: not needed,
+  don't merge; the owner may delete it.
+- The owner may rename the repository; do it together with the `main` switch, then
+  continue in a new session.
+- Optional later: hooks (secret guard + checks before commit). No hooks or custom
+  subagents exist yet.
+
+How the owner wants to work from here: see `docs/WORKING-WITH-CLAUDE.md`.
